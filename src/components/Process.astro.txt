@@ -1,0 +1,18 @@
+---
+import { process } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+---
+<section class="section" id="process">
+  <div class="container-x">
+    <SectionHeader number="04" label="Процесс" title="Как строится работа" />
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {process.map((p) => (
+        <li class="reveal border-t border-line pt-6">
+          <div class="mb-6 font-display text-xs text-accent">{p.step}</div>
+          <h3 class="mb-2 text-lg">{p.title}</h3>
+          <p class="text-sm leading-relaxed text-inkMuted">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

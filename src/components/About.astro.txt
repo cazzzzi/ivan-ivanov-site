@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+---
+<section class="section" id="about">
+  <div class="container-x">
+    <SectionHeader number="06" label="Обо мне" title="Кто делает ваш сайт" />
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center">
+              <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full border border-line bg-bg">
+                <span class="font-display text-3xl text-accent">И</span>
+              </div>
+              <p class="meta-label">Фото — плейсхолдер</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-7">
+        <p class="mb-6 text-lg leading-relaxed sm:text-xl">
+          Я делаю сайты-визитки для малого бизнеса и экспертов — быстро, современно и без лишней суеты.
+        </p>
+        <p class="mb-6 leading-relaxed text-inkMuted">
+          Работаю на стыке дизайна и разработки: сам собираю прототип, рисую дизайн, верстаю и запускаю. Не теряю время на пересылки между командой — и не задираю цену за «агентские» часы.
+        </p>
+        <p class="mb-10 leading-relaxed text-inkMuted">
+          В работе держусь трёх принципов: понятная структура, аккуратная типографика и предсказуемые сроки. Клиенты возвращаются и рекомендуют друзьям — потому что всё прозрачно.
+        </p>
+
+        <div class="grid gap-6 sm:grid-cols-3">
+          {[
+            { k: '7+', v: 'лет опыта' },
+            { k: '30+', v: 'проектов' },
+            { k: '3–7', v: 'дней на сайт' },
+          ].map((s) => (
+            <div class="border-t border-line pt-4">
+              <div class="font-display text-2xl">{s.k}</div>
+              <div class="mt-1 text-xs text-inkMuted">{s.v}</div>
+            </div>
+          ))}
+        </div>
+
+        <a href={site.telegram.href} target="_blank" rel="noopener" class="btn-secondary mt-10 inline-flex">
+          Написать в Telegram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

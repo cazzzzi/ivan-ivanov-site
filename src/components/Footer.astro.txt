@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+---
+<footer class="border-t border-line py-10">
+  <div class="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+    <div class="text-xs text-inkMuted">© {new Date().getFullYear()} {site.name}. Все права защищены.</div>
+    <a href="/privacy" class="text-xs text-inkMuted hover:text-ink">Политика конфиденциальности</a>
+  </div>
+</footer>

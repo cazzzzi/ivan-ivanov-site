@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+---
+<section class="section" id="contact">
+  <div class="container-x">
+    <SectionHeader number="09" label="Контакты" title="Обсудим ваш сайт" />
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="mb-10 leading-relaxed text-inkMuted">
+          Расскажите о задаче — отвечу в течение дня и предложу план. Или свяжитесь любым удобным способом.
+        </p>
+        <div>
+          <a href={site.telegram.href} target="_blank" rel="noopener" class="flex items-center justify-between border-b border-line py-4 transition-colors hover:text-accent">
+            <span class="meta-label">Telegram</span>
+            <span>{site.telegram.value}</span>
+          </a>
+          <a href={site.phone.href} class="flex items-center justify-between border-b border-line py-4 transition-colors hover:text-accent">
+            <span class="meta-label">Телефон</span>
+            <span>{site.phone.value}</span>
+          </a>
+          <a href={site.email.href} class="flex items-center justify-between border-b border-line py-4 transition-colors hover:text-accent">
+            <span class="meta-label">Email</span>
+            <span>{site.email.value}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-7">
+        <form action="/api/contact" method="POST" data-contact-form class="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-2 block text-xs text-inkMuted">Имя *</span>
+              <input required name="name" type="text" autocomplete="name" class="field" placeholder="Как к вам обращаться" />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-xs text-inkMuted">Телефон или Telegram *</span>
+              <input required name="contact" type="text" class="field" placeholder="+7 … / @username" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mb-2 block text-xs text-inkMuted">Email</span>
+              <input name="email" type="email" autocomplete="email" class="field" placeholder="необязательно" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="mb-2 block text-xs text-inkMuted">О задаче</span>
+              <textarea name="message" rows="4" class="field resize-none" placeholder="Что за проект, сроки, ссылки на примеры"></textarea>
+            </label>
+          </div>
+
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <label class="mt-5 flex items-start gap-3 text-xs text-inkMuted">
+            <input required type="checkbox" name="consent" class="mt-0.5 accent-accent" />
+            <span>
+              Согласен с <a href="/privacy" class="text-ink underline underline-offset-2 hover:text-accent">политикой конфиденциальности</a>
+            </span>
+          </label>
+
+          <button type="submit" class="btn-primary mt-6 w-full sm:w-auto">Отправить заявку</button>
+          <p class="mt-4 hidden text-sm" data-form-status aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

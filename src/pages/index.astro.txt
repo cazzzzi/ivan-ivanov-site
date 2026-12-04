@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Cases from '../components/Cases.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Included from '../components/Included.astro';
+import About from '../components/About.astro';
+import Reviews from '../components/Reviews.astro';
+import FAQ from '../components/FAQ.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <Header />
+  <main class="pb-24 sm:pb-0">
+    <Hero />
+    <Features />
+    <Cases />
+    <Services />
+    <Process />
+    <Included />
+    <About />
+    <Reviews />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 p-3 backdrop-blur-md sm:hidden">
+    <a href="#contact" class="btn-primary w-full">Оставить заявку</a>
+  </div>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+        const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+        status.classList.remove('hidden', 'text-sage', 'text-red-400');
+        status.textContent = '';
+
+        btn.disabled = true;
+        const orig = btn.textContent;
+        btn.textContent = 'Отправляю…';
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            status.textContent = 'Спасибо! Заявка отправлена — отвечу в течение дня.';
+            status.classList.add('text-sage');
+            form.reset();
+          } else {
+            throw new Error(data.error ?? 'error');
+          }
+        } catch {
+          status.textContent = 'Не удалось отправить. Напишите в Telegram — отвечу быстрее.';
+          status.classList.add('text-red-400');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+    }
+  </script>
+</Base>

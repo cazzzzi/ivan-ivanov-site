@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cases } from '../../data/site';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const others = cases.filter((c) => c.slug !== item.slug);
+---
+<Base title={`${item.title} — кейс | Иван Иванов`} description={item.task}>
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+    <div class="container-x flex h-16 items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-display text-sm tracking-tight">
+        <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+        ← На главную
+      </a>
+      <a href="/#contact" class="btn-primary">Хочу так же</a>
+    </div>
+  </header>
+
+  <main class="pt-32 sm:pt-40">
+    <article class="container-x">
+      <div class="mb-8 flex items-center gap-3">
+        <span class="meta-label">{item.category}</span>
+        <span class="h-px w-8 bg-line"></span>
+        <span class="meta-label">{item.year}</span>
+      </div>
+
+      <h1 class="mb-12 max-w-4xl font-display text-[clamp(30px,4.6vw,56px)] leading-[1.02] tracking-tight">
+        {item.title}
+      </h1>
+
+      <div class="relative mb-16 aspect-[16/9] overflow-hidden rounded-2xl border border-line" style={`background: linear-gradient(135deg, ${item.accent}33, transparent 65%)`}>
+        <div class="absolute inset-0 flex items-center justify-center px-6 text-center">
+          <span class="font-display text-2xl text-inkMuted/60 sm:text-4xl">{item.title}</span>
+        </div>
+      </div>
+
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="space-y-12 lg:col-span-8">
+          <section>
+            <h2 class="meta-label mb-4">Задача</h2>
+            <p class="text-lg leading-relaxed">{item.problem}</p>
+          </section>
+          <section>
+            <h2 class="meta-label mb-4">Решение</h2>
+            <p class="text-lg leading-relaxed">{item.solution}</p>
+          </section>
+          <section>
+            <h2 class="meta-label mb-4">Что сделано</h2>
+            <ul class="space-y-3">
+              {item.done.map((d) => (
+                <li class="flex items-start gap-3 border-b border-line pb-3">
+                  <span class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="lg:col-span-4">
+          <div class="sticky top-24 rounded-2xl border border-line bg-surface p-6">
+            <h2 class="meta-label mb-3">Результат</h2>
+            <p class="mb-6 leading-relaxed">{item.outcome}</p>
+            <a href="/#contact" class="btn-primary w-full">Хочу так же</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-24 border-t border-line pt-12">
+        <h2 class="meta-label mb-8">Другие кейсы</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          {others.map((o) => (
+            <a href={`/cases/${o.slug}`} target="_blank" rel="noopener" class="group rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/40">
+              <div class="meta-label mb-3">{o.category}</div>
+              <h3 class="mb-2 font-display text-xl">{o.title}</h3>
+              <p class="text-sm text-inkMuted">{o.shortResult}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <p class="my-12 text-xs text-inkMuted">Демонстрационный кейс. Реальные работы — по запросу.</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-line py-10">
+    <div class="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <a href="/" class="text-xs text-inkMuted hover:text-ink">← На главную</a>
+      <div class="text-xs text-inkMuted">© {new Date().getFullYear()} Иван Иванов</div>
+    </div>
+  </footer>
+</Base>

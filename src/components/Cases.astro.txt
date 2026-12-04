@@ -1,0 +1,73 @@
+---
+import { cases } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+
+const [featured, ...rest] = cases;
+---
+<section class="section" id="cases">
+  <div class="container-x">
+    <SectionHeader number="02" label="Кейсы" title="Примеры работ" />
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {featured && (
+        <a
+          href={`/cases/${featured.slug}`}
+          target="_blank"
+          rel="noopener"
+          data-placeholder="true"
+          class="reveal group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 md:col-span-2 md:flex-row"
+        >
+          <div class="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-bg p-6 md:aspect-auto md:w-1/2 md:min-h-[380px]" style={`background: linear-gradient(135deg, ${featured.accent}22, transparent 65%)`}>
+            <span class="text-center font-display text-2xl text-inkMuted/40 sm:text-3xl">{featured.title}</span>
+          </div>
+          <div class="flex flex-col justify-between p-6 sm:p-8 md:w-1/2">
+            <div>
+              <div class="mb-3 flex items-center gap-3">
+                <span class="meta-label">{featured.category}</span>
+                <span class="h-px w-4 bg-line"></span>
+                <span class="meta-label">{featured.year}</span>
+              </div>
+              <h3 class="mb-3 font-display text-2xl tracking-tight sm:text-3xl">{featured.title}</h3>
+              <p class="text-sm leading-relaxed text-inkMuted">{featured.task}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-line pt-4">
+              <span class="text-sm text-accent">{featured.shortResult}</span>
+              <span class="text-inkMuted transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </div>
+        </a>
+      )}
+
+      {rest.map((c) => (
+        <a
+          href={`/cases/${c.slug}`}
+          target="_blank"
+          rel="noopener"
+          data-placeholder="true"
+          class="reveal group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40"
+        >
+          <div class="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-bg p-6" style={`background: linear-gradient(135deg, ${c.accent}22, transparent 65%)`}>
+            <span class="text-center font-display text-xl text-inkMuted/40 sm:text-2xl">{c.title}</span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
+            <div>
+              <div class="mb-3 flex items-center gap-3">
+                <span class="meta-label">{c.category}</span>
+                <span class="h-px w-4 bg-line"></span>
+                <span class="meta-label">{c.year}</span>
+              </div>
+              <h3 class="mb-3 font-display text-xl tracking-tight">{c.title}</h3>
+              <p class="text-sm leading-relaxed text-inkMuted">{c.task}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-line pt-4">
+              <span class="text-sm text-accent">{c.shortResult}</span>
+              <span class="text-inkMuted transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-8 text-xs text-inkMuted">Кейсы — демонстрационные. Реальные примеры появятся после согласования портфолио.</p>
+  </div>
+</section>

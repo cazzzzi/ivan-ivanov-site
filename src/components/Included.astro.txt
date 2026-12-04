@@ -1,0 +1,17 @@
+---
+import { included } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+---
+<section class="section" id="included">
+  <div class="container-x">
+    <SectionHeader number="05" label="Что входит" title="Что включено в работу" />
+    <ul class="grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+      {included.map((item) => (
+        <li class="reveal flex items-start gap-3 border-b border-line py-4">
+          <span class="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+          <span class="text-ink">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

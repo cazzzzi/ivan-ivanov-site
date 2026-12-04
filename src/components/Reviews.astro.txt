@@ -1,0 +1,21 @@
+---
+import { reviews } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+---
+<section class="section" id="reviews">
+  <div class="container-x">
+    <SectionHeader number="07" label="Отзывы" title="Что говорят клиенты" />
+    <div class="grid gap-6 md:grid-cols-3">
+      {reviews.map((r) => (
+        <figure data-placeholder="true" class="reveal flex flex-col justify-between rounded-2xl border border-line bg-surface p-8">
+          <blockquote class="mb-8 text-lg leading-relaxed">«{r.text}»</blockquote>
+          <figcaption>
+            <div class="font-medium">{r.name}</div>
+            <div class="mt-1 text-xs text-inkMuted">{r.role}</div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-8 text-xs text-inkMuted">Виртуальные примеры. Реальные отзывы появятся после первых проектов.</p>
+  </div>
+</section>
