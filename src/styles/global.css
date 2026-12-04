@@ -6,23 +6,17 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
   body {
     @apply bg-bg font-sans text-ink antialiased;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
-    background: #c6a15b;
-    color: #0e0f11;
+    background: #D4AF37;
+    color: #1A1D20;
   }
   :focus-visible {
-    outline: 2px solid #c6a15b;
+    outline: 2px solid #0E3B43;
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-  details > summary::-webkit-details-marker {
-    display: none;
   }
 }
 
@@ -37,10 +31,10 @@
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200;
   }
   .btn-primary {
-    @apply btn bg-accent text-bg hover:bg-[#d4b072];
+    @apply btn bg-accent text-white hover:bg-[#0A2E34];
   }
   .btn-secondary {
-    @apply btn border border-line bg-transparent text-ink hover:border-accent/40 hover:bg-surface;
+    @apply btn border border-line bg-transparent text-ink hover:border-accent/40 hover:bg-surface hover:text-accent;
   }
   .btn-ghost {
     @apply btn text-ink hover:text-accent;
@@ -49,36 +43,9 @@
     @apply py-20 sm:py-24 lg:py-32;
   }
   .h2 {
-    @apply font-display text-[clamp(26px,3.6vw,48px)] font-normal leading-[1.05] tracking-tight;
+    @apply font-display text-[clamp(26px,3.6vw,48px)] font-normal leading-[1.05] tracking-tight text-ink;
   }
   .field {
-    @apply w-full rounded-lg border border-line bg-bg px-4 py-3 text-ink placeholder:text-inkMuted/50 focus:border-accent focus:outline-none;
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    @apply w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-inkMuted/50 focus:border-accent focus:outline-none;
   }
 }
