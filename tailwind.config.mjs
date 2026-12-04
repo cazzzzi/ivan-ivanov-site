@@ -1,15 +1,16 @@
-export default {
+eexport default {
   content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}'],
   theme: {
     extend: {
       colors: {
-        bg: '#0E0F11',
-        surface: '#17191C',
-        ink: '#F4F1EA',
-        inkMuted: '#A7A39B',
-        accent: '#C6A15B',
-        sage: '#7C9A92',
-        line: 'rgba(244, 241, 234, 0.08)',
+        bg: '#F8F6F0',          // тёплый светлый фон (слоновая кость)
+        surface: '#FFFFFF',     // чистый белый для карточек
+        ink: '#1A1D20',         // почти чёрный для текста
+        inkMuted: '#6B7075',    // серый текст
+        accent: '#0E3B43',      // глубокий изумрудно-синий (премиальный)
+        accentLight: '#D4AF37', // золотой акцент для CTA
+        sage: '#8A9A5B',        // оливковый для деталей
+        line: 'rgba(26, 29, 32, 0.1)', // тонкие линии
       },
       fontFamily: {
         display: ['Unbounded', 'system-ui', 'sans-serif'],
